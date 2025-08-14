@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educação Fiscal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #eaf4ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(90deg, #007bff, #00d4ff);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        header nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        header nav a:hover {
+            color: #ffe600;
+        }
+        section {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.7s ease-in-out;
+        }
+        section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        h1, h2 {
+            color: #007bff;
+        }
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(90deg, #007bff, #00d4ff);
+            color: white;
+            margin-top: 30px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#educacao">Educação Fiscal</a>
+        <a href="#impostos">Impostos</a>
+        <a href="#icms">ICMS</a>
+        <a href="#referencias">Referências</a>
+    </nav>
+</header>
+
+<section id="inicio">
+    <h1>Educação Fiscal</h1>
+    <p>Trabalho escolar sobre a importância da educação fiscal, impostos e ICMS.</p>
+    <img src="https://cdn.pixabay.com/photo/2016/11/18/17/20/money-1839031_1280.jpg" alt="Dinheiro">
+</section>
+
+<section id="educacao">
+    <h2>O que é Educação Fiscal?</h2>
+    <p>A Educação Fiscal é um conjunto de ações para conscientizar os cidadãos sobre a função socioeconômica dos tributos, estimulando o acompanhamento da aplicação dos recursos públicos.</p>
+    <img src="https://cdn.pixabay.com/photo/2016/04/15/11/46/taxes-1337564_1280.jpg" alt="Educação Fiscal">
+</section>
+
+<section id="impostos">
+    <h2>O que são impostos?</h2>
+    <p>Impostos são tributos pagos pelos cidadãos e empresas ao governo, que são utilizados para financiar serviços públicos, como saúde, educação, segurança e infraestrutura.</p>
+    <img src="https://cdn.pixabay.com/photo/2016/02/19/11/53/calculator-1201244_1280.jpg" alt="Calculadora de impostos">
+</section>
+
+<section id="icms">
+    <h2>O que é ICMS?</h2>
+    <p>O ICMS (Imposto sobre Circulação de Mercadorias e Serviços) é um tributo estadual que incide sobre a movimentação de produtos, serviços de transporte interestadual e intermunicipal, e comunicação.</p>
+    <img src="https://cdn.pixabay.com/photo/2014/04/03/10/32/map-310593_1280.png" alt="Mapa do Brasil ICMS">
+</section>
+
+<section id="referencias">
+    <h2>Referências</h2>
+    <ul>
+        <li><a href="https://www.gov.br/receitafederal" target="_blank">Receita Federal</a></li>
+        <li><a href="https://www.gov.br/fazenda" target="_blank">Ministério da Fazenda</a></li>
+        <li><a href="https://pt.wikipedia.org/wiki/ICMS" target="_blank">Wikipedia - ICMS</a></li>
+    </ul>
+</section>
+
+<footer>
+    <p>Desenvolvido para fins escolares</p>
+</footer>
+
+<script>
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+            }
+        });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
